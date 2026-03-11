@@ -4,8 +4,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  basePath: '',
-  assetPrefix: '',
+  basePath: '/aiopslab-landing',
+  assetPrefix: '/aiopslab-landing/',
 };
 
 module.exports = nextConfig;
