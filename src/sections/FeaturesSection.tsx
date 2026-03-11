@@ -1,77 +1,102 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Rocket, Bug, Sparkles, Download, BarChart3 } from 'lucide-react';
-import { FeatureCard } from '@/components/FeatureCard';
+import { Rocket, Zap, Sparkles, Download, Code } from 'lucide-react';
 
 const features = [
   {
     icon: Rocket,
     title: 'Deploy',
-    description: 'Provision and deploy complex microservice environments on Kubernetes with a single command. Support for kind, cloud providers, and custom clusters.',
-    color: 'bg-primary-500/20',
+    description: 'Deploy complex microservice environments with realistic cloud infrastructure configurations and fault injection capabilities.',
+    color: 'blue',
   },
   {
-    icon: Bug,
+    icon: Zap,
     title: 'Inject',
-    description: 'Introduce realistic faults and misconfigurations across application, container, and infrastructure layers to test agent resilience.',
-    color: 'bg-accent-purple/20',
+    description: 'Inject realistic faults and anomalies to test agent resilience. Supports various fault types including resource exhaustion and network issues.',
+    color: 'purple',
   },
   {
     icon: Sparkles,
     title: 'Generate',
-    description: 'Create realistic workloads using built-in generators or custom patterns. Simulate production traffic patterns and scale scenarios.',
-    color: 'bg-accent-cyan/20',
+    description: 'Generate synthetic workloads and scenarios using AI-driven generators. Create diverse testing conditions automatically.',
+    color: 'cyan',
   },
   {
     icon: Download,
     title: 'Export',
-    description: 'Collect and export telemetry data including logs, metrics, and traces. Integrate with observability stacks like Prometheus and Filebeat.',
-    color: 'bg-accent-emerald/20',
+    description: 'Export comprehensive metrics and logs for analysis. Supports multiple formats and integrates with popular observability tools.',
+    color: 'pink',
   },
   {
-    icon: BarChart3,
-    title: 'Evaluate',
-    description: 'Benchmark agent performance with standardized metrics. Compare solutions across detection, localization, analysis, and mitigation tasks.',
-    color: 'bg-orange-500/20',
+    icon: Code,
+    title: 'Interface',
+    description: 'Standardized interfaces for agent integration. Easy-to-use APIs that work with any programming language or framework.',
+    color: 'emerald',
   },
 ];
 
+const colorMap = {
+  blue: {
+    bg: 'bg-blue-500/10',
+    border: 'border-blue-500/30',
+    icon: 'text-blue-400',
+    hover: 'hover:border-blue-500',
+  },
+  purple: {
+    bg: 'bg-purple-500/10',
+    border: 'border-purple-500/30',
+    icon: 'text-purple-400',
+    hover: 'hover:border-purple-500',
+  },
+  cyan: {
+    bg: 'bg-cyan-500/10',
+    border: 'border-cyan-500/30',
+    icon: 'text-cyan-400',
+    hover: 'hover:border-cyan-500',
+  },
+  pink: {
+    bg: 'bg-pink-500/10',
+    border: 'border-pink-500/30',
+    icon: 'text-pink-400',
+    hover: 'hover:border-pink-500',
+  },
+  emerald: {
+    bg: 'bg-emerald-500/10',
+    border: 'border-emerald-500/30',
+    icon: 'text-emerald-400',
+    hover: 'hover:border-emerald-500',
+  },
+};
+
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-white">
-            Five Core Capabilities
+    <section id="features" className="py-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
+            Core <span className="text-gradient">Capabilities</span>
           </h2>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            Everything you need to build, test, and benchmark autonomous cloud operations agents
+            Five powerful modules that work together to create a comprehensive AIOps testing environment
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.slice(0, 3).map((feature, index) => (
-            <FeatureCard
-              key={feature.title}
-              {...feature}
-              delay={index * 0.1}
-            />
-          ))}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 max-w-4xl mx-auto">
-          {features.slice(3).map((feature, index) => (
-            <FeatureCard
-              key={feature.title}
-              {...feature}
-              delay={(index + 3) * 0.1}
-            />
-          ))}
+          {features.map((feature) => {
+            const colors = colorMap[feature.color as keyof typeof colorMap];
+            const Icon = feature.icon;
+            
+            return (
+              <div
+                key={feature.title}
+                className={`card-glow rounded-xl p-6 ${colors.hover}`}
+              >
+                <div className={`w-12 h-12 rounded-lg ${colors.bg} ${colors.border} border flex items-center justify-center mb-4`}>
+                  <Icon className={`w-6 h-6 ${colors.icon}`} />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-slate-400 leading-relaxed">{feature.description}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

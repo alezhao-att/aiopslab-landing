@@ -1,41 +1,38 @@
-'use client';
-
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { HeroSection } from '@/sections/HeroSection';
 import { FeaturesSection } from '@/sections/FeaturesSection';
 import { ArchitectureSection } from '@/sections/ArchitectureSection';
 import { QuickStartSection } from '@/sections/QuickStartSection';
-import { CodeExamplesSection } from '@/sections/CodeExamplesSection';
-import { BenchmarkSection } from '@/sections/BenchmarkSection';
-import { DocumentationSection } from '@/sections/DocumentationSection';
+import { GitHubIntegrationSection } from '@/sections/GitHubIntegrationSection';
+import { getRepoStats, getContributors, getLatestCommit } from '@/lib/github';
 
-// Default GitHub stats (will be replaced by actual data if fetch succeeds)
-const DEFAULT_STARS = 800;
-const DEFAULT_FORKS = 120;
+// ISR: Revalidate every hour
+export const revalidate = 3600;
 
-export default function Home() {
-  const [queryClient] = useState(() => new QueryClient());
-  const [stars] = useState(DEFAULT_STARS);
-  const [forks] = useState(DEFAULT_FORKS);
+export default async function Home() {
+  // Fetch GitHub data on server
+  const [stats, contributors, latestCommit] = await Promise.all([
+    getRepoStats(),
+    getContributors(12),
+    getLatestCommit(),
+  ]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800">
-        <Navbar />
-        <main>
-          <HeroSection stars={stars} forks={forks} />
-          <FeaturesSection />
-          <ArchitectureSection />
-          <QuickStartSection />
-          <CodeExamplesSection />
-          <BenchmarkSection />
-          <DocumentationSection />
-        </main>
-        <Footer />
-      </div>
-    </QueryClientProvider>
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800">
+      <Navbar />
+      <main>
+        <HeroSection stats={stats} />
+        <FeaturesSection />
+        <ArchitectureSection />
+        <QuickStartSection />
+        <GitHubIntegrationSection
+          stats={stats}
+          contributors={contributors}
+          latestCommit={latestCommit}
+        />
+      </main>
+      <Footer />
+    </div>
   );
 }

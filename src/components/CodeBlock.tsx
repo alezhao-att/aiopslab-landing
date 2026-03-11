@@ -1,46 +1,62 @@
 'use client';
 
+import { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { Highlight, themes } from 'prism-react-renderer';
-import { CopyButton } from './CopyButton';
 
 interface CodeBlockProps {
   code: string;
-  language?: string;
-  filename?: string;
+  language: string;
 }
 
-export function CodeBlock({ code, language = 'python', filename }: CodeBlockProps) {
+export function CodeBlock({ code, language }: CodeBlockProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
-    <div className="relative group rounded-xl overflow-hidden bg-[#011627] shadow-2xl">
-      {filename && (
-        <div className="flex items-center gap-2 px-4 py-2 bg-[#0d1f30] border-b border-slate-700">
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-red-500" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500" />
-            <div className="w-3 h-3 rounded-full bg-green-500" />
-          </div>
-          <span className="ml-2 text-sm text-slate-400 font-mono">{filename}</span>
-        </div>
-      )}
-      <Highlight theme={themes.nightOwl} code={code.trim()} language={language}>
+    <div className="relative group rounded-lg overflow-hidden bg-slate-900 border border-slate-700">
+      {/* Copy button */}
+      <button
+        onClick={handleCopy}
+        className="absolute top-2 right-2 p-2 rounded bg-slate-800 hover:bg-slate-700 transition-colors opacity-0 group-hover:opacity-100"
+        aria-label="Copy code"
+      >
+        {copied ? (
+          <Check className="w-4 h-4 text-emerald-400" />
+        ) : (
+          <Copy className="w-4 h-4 text-slate-400" />
+        )}
+      </button>
+
+      {/* Code */}
+      <Highlight
+        theme={themes.nightOwl}
+        code={code.trim()}
+        language={language as any}
+      >
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
-          <div className="relative">
-            <pre className={`${className} !bg-[#011627] !p-4 !m-0 overflow-x-auto text-sm`} style={style}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })} className="table-row">
-                  <span className="table-cell pr-4 text-slate-600 select-none text-right min-w-[2.5rem]">
-                    {i + 1}
-                  </span>
-                  <span className="table-cell">
-                    {line.map((token, key) => (
-                      <span key={key} {...getTokenProps({ token })} />
-                    ))}
-                  </span>
-                </div>
-              ))}
-            </pre>
-            <CopyButton text={code} />
-          </div>
+          <pre
+            className={`${className} p-4 overflow-x-auto text-sm`}
+            style={style}
+          >
+            {tokens.map((line, i) => (
+              <div key={i} {...getLineProps({ line })} className="table-row">
+                <span className="table-cell text-slate-600 select-none pr-4 text-right">
+                  {i + 1}
+                </span>
+                <span className="table-cell">
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token })} />
+                  ))}
+                </span>
+              </div>
+            ))}
+          </pre>
         )}
       </Highlight>
     </div>
